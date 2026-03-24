@@ -14,9 +14,9 @@
             theme: {
                 extend: {
                     colors: {
-                        'w3-dark': '#0A0A0C', // 高级墨黑
-                        'w3-accent': '#4F39F6', // 荧光紫
-                        'w3-blue': '#00F0FF', // 电光蓝
+                        'w3-dark': '#0A0A0C', 
+                        'w3-accent': '#4F39F6', 
+                        'w3-blue': '#00F0FF', 
                         'w3-gray': '#6A7282',
                         'w3-light-gray': '#F3F4F6'
                     }
@@ -30,12 +30,9 @@
             color: #FFFFFF; 
             overflow-x: hidden; 
             font-family: 'Inter', 'PingFang SC', sans-serif; 
-            -webkit-font-smoothing: antialiased; /* 高级：文字抗锯齿 */
+            -webkit-font-smoothing: antialiased; 
         }
-        /* 高级：选中文本颜色 */
         ::selection { background: #4F39F6; color: white; }
-
-        /* 高级：隐藏滚动条但保留功能 */
         ::-webkit-scrollbar { display: none; }
         html { scrollbar-width: none; }
 
@@ -44,14 +41,21 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        #projects-section { display: flex; flex-wrap: nowrap; will-change: transform; }
+
+        /* 响应式基础布局设置 */
+        #projects-section { display: block; }
         .portfolio-page {
-            flex-shrink: 0; width: 100vw; height: 100vh;
+            width: 100vw; min-height: 100vh;
             display: flex; align-items: center; justify-content: center;
-            padding: 0 8%; position: relative;
+            padding: 4rem 6%; position: relative;
+            overflow: hidden;
         }
-        /* 硬件加速：确保动画流畅不掉帧 */
-        .portfolio-page > div { will-change: transform; }
+
+        /* 仅在屏幕宽度大于 768px (PC/平板) 时启用横向排版 */
+        @media (min-width: 768px) {
+            #projects-section { display: flex; flex-wrap: nowrap; will-change: transform; }
+            .portfolio-page { flex-shrink: 0; height: 100vh; padding: 0 8%; }
+        }
 
         .data-card {
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -70,22 +74,10 @@
             font-size: 0.875rem;
             border: 1px solid rgba(255,255,255,0.1);
         }
-        /* 高级：Notion 全文按钮，白色页面样式 */
-        .notion-btn-white {
-            transition: all 0.4s ease;
-        }
-        .notion-btn-white:hover {
-            box-shadow: 0 10px 20px rgba(79, 57, 246, 0.2);
-            transform: translateY(-2px);
-        }
-        /* 高级：今日头条外链按钮，深色页面样式 */
-        .toutiao-btn {
-            transition: all 0.4s ease;
-        }
-        .toutiao-btn:hover {
-            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.3);
-            transform: scale(1.02);
-        }
+        .notion-btn-white { transition: all 0.4s ease; }
+        .notion-btn-white:hover { box-shadow: 0 10px 20px rgba(79, 57, 246, 0.2); transform: translateY(-2px); }
+        .toutiao-btn { transition: all 0.4s ease; }
+        .toutiao-btn:hover { box-shadow: 0 10px 25px rgba(0, 240, 255, 0.3); transform: scale(1.02); }
     </style>
 </head>
 <body>
@@ -95,14 +87,14 @@
 
             <section class="portfolio-page bg-w3-dark">
                 <div class="relative z-10 text-center w-full max-w-7xl">
-                    <h2 class="text-3xl md:text-6xl text-w3-blue tracking-[0.3em] font-light mb-8 animate-pulse">NANCY YANG</h2>
-                    <h1 class="text-7xl md:text-9xl font-black mb-8 leading-tight tracking-tight">
+                    <h2 class="text-2xl md:text-6xl text-w3-blue tracking-[0.3em] font-light mb-6 md:mb-8 animate-pulse">NANCY YANG</h2>
+                    <h1 class="text-5xl md:text-7xl lg:text-9xl font-black mb-6 md:mb-8 leading-tight tracking-tight">
                         从深度叙事<br><span class="gradient-text">到生态构建</span>
                     </h1>
-                    <p class="text-2xl md:text-3xl text-w3-gray mb-12 font-light">
+                    <p class="text-lg md:text-3xl text-w3-gray mb-10 md:mb-12 font-light">
                         资深内容策略专家 | Web3 & AI 生态叙事与增长运营
                     </p>
-                    <div class="inline-block border-2 border-w3-accent/80 px-10 py-5 rounded-full text-w3-accent text-xl font-bold uppercase tracking-widest bg-w3-accent/5 backdrop-blur-sm shadow-[0_0_20px_rgba(79,57,246,0.1)]">
+                    <div class="inline-block border-2 border-w3-accent/80 px-6 py-3 md:px-10 md:py-5 rounded-full text-w3-accent text-sm md:text-xl font-bold uppercase tracking-widest bg-w3-accent/5 backdrop-blur-sm shadow-[0_0_20px_rgba(79,57,246,0.1)]">
                         DIG Stories, Build CONNECTIONS, Drive Growth
                     </div>
                 </div>
@@ -110,27 +102,27 @@
 
             <section class="portfolio-page bg-white">
                 <div class="w-full max-w-7xl">
-                    <h2 class="text-6xl font-black mb-16 border-l-8 border-w3-accent pl-8 text-gray-900">叙事：连接两个世界</h2>
-                    <div class="grid grid-cols-12 gap-10">
-                        <div class="col-span-4 bg-w3-light-gray p-10 rounded-3xl border-b-2 border-w3-accent">
-                            <span class="text-sm font-bold uppercase tracking-widest text-w3-gray mb-6 block">Foundation / 基石</span>
-                            <h3 class="text-3xl font-bold mb-8 text-w3-accent">深度内容生产者</h3>
-                            <ul class="space-y-4 text-xl text-gray-900 font-medium">
+                    <h2 class="text-4xl md:text-6xl font-black mb-10 md:mb-16 border-l-8 border-w3-accent pl-6 md:pl-8 text-gray-900">叙事：连接两个世界</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10">
+                        <div class="col-span-1 lg:col-span-4 bg-w3-light-gray p-8 md:p-10 rounded-3xl border-b-2 border-w3-accent">
+                            <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-w3-gray mb-4 md:mb-6 block">Foundation / 基石</span>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-w3-accent">深度内容生产者</h3>
+                            <ul class="space-y-3 md:space-y-4 text-lg md:text-xl text-gray-900 font-medium">
                                 <li>• 深度报道 & 产业观察</li>
                                 <li>• 高端访谈 & 逻辑提炼</li>
                                 <li>• 复杂议题的公共叙事</li>
                             </ul>
-                            <p class="mt-12 text-lg font-bold text-w3-accent">四川广播电视台 (8 Years)</p>
+                            <p class="mt-8 md:mt-12 text-base md:text-lg font-bold text-w3-accent">四川广播电视台 (8 Years)</p>
                         </div>
-                        <div class="col-span-4 flex flex-col items-center justify-center px-6 text-center">
-                            <h3 class="text-2xl font-black text-w3-accent mb-4">跨界验证</h3>
-                            <div class="w-full h-px bg-w3-accent/30 mb-6"></div>
-                            <p class="text-xl text-gray-900 font-medium leading-relaxed">LXDAO Builder 核心参与<br>Antarctic 峰会项目顾问</p>
+                        <div class="col-span-1 lg:col-span-4 flex flex-col items-center justify-center px-6 text-center py-4 lg:py-0">
+                            <h3 class="text-xl md:text-2xl font-black text-w3-accent mb-4">跨界验证</h3>
+                            <div class="w-full lg:h-px h-1 bg-w3-accent/30 mb-6"></div>
+                            <p class="text-lg md:text-xl text-gray-900 font-medium leading-relaxed">LXDAO Builder 核心参与<br>Antarctic 峰会项目顾问</p>
                         </div>
-                        <div class="col-span-4 bg-w3-accent p-10 rounded-3xl text-white shadow-2xl hover:-translate-y-1 transition-transform duration-500">
-                            <span class="text-sm font-bold uppercase tracking-widest text-w3-blue mb-6 block">Application / 应用</span>
-                            <h3 class="text-3xl font-bold mb-8 text-w3-blue">生态内容策略专家</h3>
-                            <ul class="space-y-4 text-xl font-medium text-white/90">
+                        <div class="col-span-1 lg:col-span-4 bg-w3-accent p-8 md:p-10 rounded-3xl text-white shadow-2xl hover:-translate-y-1 transition-transform duration-500">
+                            <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-w3-blue mb-4 md:mb-6 block">Application / 应用</span>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-w3-blue">生态内容策略专家</h3>
+                            <ul class="space-y-3 md:space-y-4 text-lg md:text-xl font-medium text-white/90">
                                 <li>• Web3/AI 项目叙事构建</li>
                                 <li>• 增长导向运营策略</li>
                             </ul>
@@ -141,51 +133,44 @@
 
             <section class="portfolio-page bg-white">
                 <div class="w-full max-w-7xl">
-                    <div class="grid grid-cols-12 gap-16 items-center">
-                        <div class="col-span-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-center">
+                        <div class="col-span-1 lg:col-span-5">
                             <div class="relative">
-                                <div class="absolute -top-10 -left-10 text-9xl text-gray-100 font-serif -z-10">“</div>
-                                <p class="text-w3-accent font-mono mb-4 tracking-widest uppercase opacity-80">Media Project // 01</p>
-                                <h2 class="text-6xl font-bold mb-8 text-gray-900 leading-tight">《财富会客厅》</h2>
-                                <div class="text-xl text-gray-600 leading-relaxed mb-10 space-y-4">
+                                <div class="hidden md:block absolute -top-10 -left-10 text-9xl text-gray-100 font-serif -z-10">“</div>
+                                <p class="text-w3-accent font-mono mb-2 md:mb-4 tracking-widest uppercase opacity-80 text-sm md:text-base">Media Project // 01</p>
+                                <h2 class="text-4xl md:text-6xl font-bold mb-6 md:mb-8 text-gray-900 leading-tight">《财富会客厅》</h2>
+                                <div class="text-lg md:text-xl text-gray-600 leading-relaxed mb-8 md:mb-10 space-y-4">
                                     <p><strong class="text-gray-900 font-bold">访谈嘉宾：</strong>成都天台山制药董事长 王虎</p>
                                     <p><strong class="text-gray-900 font-bold">核心议题：</strong>从地方小药厂到国家高新技术企业的创新进化论</p>
                                 </div>
-                                <a href="https://www.notion.so/32d859cd46b480aeb63de1eeca84c491?source=copy_link" target="_blank" class="notion-btn-white inline-flex items-center gap-3 bg-w3-accent text-white px-8 py-4 rounded-full font-bold group">
+                                <a href="https://www.notion.so/32d859cd46b480aeb63de1eeca84c491?source=copy_link" target="_blank" class="notion-btn-white inline-flex items-center gap-3 bg-w3-accent text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-bold group text-sm md:text-base">
                                     <span>阅读访谈稿全文 →</span>
                                 </a>
                             </div>
                         </div>
 
-                        <div class="col-span-7">
-                            <h3 class="text-sm font-bold text-gray-400 uppercase mb-8 tracking-[0.2em] pl-2">节目内容编排构思 / Content Structure</h3>
+                        <div class="col-span-1 lg:col-span-7">
+                            <h3 class="text-xs md:text-sm font-bold text-gray-400 uppercase mb-6 md:mb-8 tracking-[0.2em] md:pl-2">节目内容编排构思 / Content Structure</h3>
                             <div class="space-y-4 text-gray-900">
-                                <div class="flex gap-6 p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm hover:shadow-md">
-                                    <div class="text-w3-accent font-mono text-2xl font-bold opacity-80">01</div>
+                                <div class="flex flex-col md:flex-row gap-4 md:gap-6 p-5 md:p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm">
+                                    <div class="text-w3-accent font-mono text-xl md:text-2xl font-bold opacity-80">01</div>
                                     <div>
-                                        <h4 class="font-bold text-xl mb-2 text-gray-900">初创破局：从“标准化”建立壁垒</h4>
+                                        <h4 class="font-bold text-lg md:text-xl mb-2">初创破局：从“标准化”建立壁垒</h4>
                                         <p class="text-gray-500 text-sm leading-relaxed">探讨企业在1997年率先完成GMP认证的战略胆识，确立药品质量为企业生命线的叙事基调。</p>
                                     </div>
                                 </div>
-                                <div class="flex gap-6 p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm hover:shadow-md">
-                                    <div class="text-w3-accent font-mono text-2xl font-bold opacity-80">02</div>
+                                <div class="flex flex-col md:flex-row gap-4 md:gap-6 p-5 md:p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm">
+                                    <div class="text-w3-accent font-mono text-xl md:text-2xl font-bold opacity-80">02</div>
                                     <div>
-                                        <h4 class="font-bold text-xl mb-2 text-gray-900">创新体系：产学研“两条腿走路”</h4>
+                                        <h4 class="font-bold text-lg md:text-xl mb-2">创新体系：产学研“两条腿走路”</h4>
                                         <p class="text-gray-500 text-sm leading-relaxed">解析“国家企业技术中心”的构建逻辑，以及与高校合作实现成果转化的路径。</p>
                                     </div>
                                 </div>
-                                <div class="flex gap-6 p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm hover:shadow-md">
-                                    <div class="text-w3-accent font-mono text-2xl font-bold opacity-80">03</div>
+                                <div class="flex flex-col md:flex-row gap-4 md:gap-6 p-5 md:p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm">
+                                    <div class="text-w3-accent font-mono text-xl md:text-2xl font-bold opacity-80">03</div>
                                     <div>
-                                        <h4 class="font-bold text-xl mb-2 text-gray-900">产业协同：“双飞地”模式深度布局</h4>
+                                        <h4 class="font-bold text-lg md:text-xl mb-2">产业协同：“双飞地”模式深度布局</h4>
                                         <p class="text-gray-500 text-sm leading-relaxed">挖掘“研发在成都、转化在广安”的战略意义，呈现企业如何融入成渝双城经济圈大局。</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-6 p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-w3-accent/30 hover:bg-white transition-all duration-500 shadow-sm hover:shadow-md">
-                                    <div class="text-w3-accent font-mono text-2xl font-bold opacity-80">04</div>
-                                    <div>
-                                        <h4 class="font-bold text-xl mb-2 text-gray-900">抗周期韧性：寒冬中的“开源”之道</h4>
-                                        <p class="text-gray-500 text-sm leading-relaxed">探讨面对集采常态化，企业通过CMO/MAH业务模式创新及精细化管理寻找增长点的实操逻辑。</p>
                                     </div>
                                 </div>
                             </div>
@@ -196,32 +181,30 @@
 
             <section class="portfolio-page bg-w3-dark/90 text-white">
                 <div class="w-full max-w-7xl">
-                    <div class="grid grid-cols-12 gap-16 items-center">
-                        <div class="col-span-7 space-y-6">
-                            <p class="text-w3-blue font-mono tracking-widest uppercase">Industry Decoding // 02</p>
-                            <h2 class="text-6xl font-bold mb-4 leading-tight">解码产业生态，<br><span class="gradient-text">构建宏观叙事</span></h2>
-                            <h3 class="text-2xl font-bold text-gray-200 mb-6 border-l-4 border-w3-blue pl-4">《“天府智能云”人工智能产业大脑发布》</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-center">
+                        <div class="col-span-1 lg:col-span-7 space-y-4 md:space-y-6 order-2 lg:order-1">
+                            <p class="text-w3-blue font-mono tracking-widest uppercase text-sm md:text-base">Industry Decoding // 02</p>
+                            <h2 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">解码产业生态，<br><span class="gradient-text">构建宏观叙事</span></h2>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-200 mb-4 md:mb-6 border-l-4 border-w3-blue pl-4">《“天府智能云”人工智能产业大脑发布》</h3>
                             
-                            <p class="text-xl text-gray-400 leading-relaxed mb-6">
+                            <p class="text-base md:text-xl text-gray-400 leading-relaxed mb-6">
                                 作为主笔记者，高强度提炼省级盛会海量信息。<strong class="text-white">将复杂的 AI 技术参数与政策语言，转化为“顶层设计-核心发布-生态-实践”的公共战略叙事框架。</strong><br><br>
                                 这种宏观政策解码能力，可完美迁移至 Web3/AI 项目白皮书解读与权威市场叙事的构建中。
                             </p>
 
-                            <div class="flex gap-4 mb-10 pt-4">
+                            <div class="flex flex-wrap gap-3 md:gap-4 mb-8 md:mb-10 pt-2 md:pt-4">
                                 <span class="skill-tag border-w3-blue text-w3-blue"># 政策解答</span>
                                 <span class="skill-tag border-w3-blue text-w3-blue"># 宏观叙事</span>
-                                <span class="skill-tag border-w3-blue text-w3-blue"># 高强度信息提炼</span>
                             </div>
 
-                            <a href="https://www.toutiao.com/article/7555087573543092787/" target="_blank" class="toutiao-btn inline-flex items-center gap-3 bg-w3-blue text-black px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+                            <a href="https://www.toutiao.com/article/7555087573543092787/" target="_blank" class="toutiao-btn inline-flex items-center gap-3 bg-w3-blue text-black px-6 py-3 md:px-8 md:py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,240,255,0.3)] text-sm md:text-base">
                                 <span>阅读今日头条报道全文</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                             </a>
                         </div>
 
-                        <div class="col-span-5">
-                            <div class="rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-4 border-white/10 group relative">
-                                <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-w3-blue to-transparent z-10 opacity-40"></div>
+                        <div class="col-span-1 lg:col-span-5 order-1 lg:order-2">
+                            <div class="rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-2 md:border-4 border-white/10 group relative">
                                 <img src="天府智能云配图.jpg" alt="天府智能云发布现场" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
                             </div>
                         </div>
@@ -231,38 +214,36 @@
 
             <section class="portfolio-page bg-w3-dark">
                 <div class="w-full max-w-7xl relative z-10">
-                    <p class="text-w3-accent font-mono mb-4 tracking-widest uppercase opacity-80">Case 03 // Social Impact & Cultural Heritage</p>
-                    <h2 class="text-6xl font-bold mb-16 leading-tight">记录时代脉搏：<br>科技普惠与人文洞察</h2>
+                    <p class="text-w3-accent font-mono mb-2 md:mb-4 tracking-widest uppercase opacity-80 text-center md:text-left text-sm md:text-base">Case 03 // Social Impact</p>
+                    <h2 class="text-4xl md:text-6xl font-bold mb-10 md:mb-16 leading-tight text-center md:text-left">记录时代脉搏：<br>科技普惠与人文洞察</h2>
                     
-                    <div class="grid grid-cols-2 gap-10">
-                        <div class="bg-white/5 p-8 rounded-3xl border border-white/10 group flex flex-col hover:border-w3-blue/30 transition-colors duration-500 hover:shadow-xl hover:shadow-w3-blue/5">
-                            <div class="rounded-xl overflow-hidden mb-6 h-56 border border-white/10">
-                                <img src="文博.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+                        <div class="bg-white/5 p-6 md:p-8 rounded-3xl border border-white/10 flex flex-col hover:border-w3-blue/30 transition-colors">
+                            <div class="rounded-xl overflow-hidden mb-6 h-48 md:h-56 border border-white/10">
+                                <img src="文博.jpg" class="w-full h-full object-cover">
                             </div>
-                            <h3 class="text-2xl font-bold mb-4 flex items-center gap-3 text-gray-100">
-                                <span class="text-w3-blue">A.</span> 科技赋能文博《科技，让文博更有力量》
+                            <h3 class="text-xl md:text-2xl font-bold mb-4 text-gray-100">
+                                <span class="text-w3-blue">A.</span> 科技赋能文博
                             </h3>
-                            <p class="text-gray-400 mb-8 flex-grow">通过沉浸式体验叙事，展现技术如何连接历史与年轻人，赋能产业创新。</p>
-                            
-                            <div class="flex items-center gap-4 pt-4 border-t border-white/10">
-                                <a href="https://www.notion.so/32d859cd46b4801ca9f2cb9f2e3d0710?source=copy_link" target="_blank" class="notion-btn-white flex items-center gap-2 bg-w3-blue text-black px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-w3-blue/20">
-                                    <img src="https://www.notion.so/images/logo-ios.png" class="w-4 h-4 rounded-sm"> Notion 全文 →
+                            <p class="text-sm md:text-base text-gray-400 mb-6 flex-grow">通过沉浸式体验叙事，展现技术如何连接历史与年轻人，赋能产业创新。</p>
+                            <div class="pt-4 border-t border-white/10">
+                                <a href="https://www.notion.so/32d859cd46b4801ca9f2cb9f2e3d0710?source=copy_link" target="_blank" class="notion-btn-white inline-flex items-center gap-2 bg-w3-blue text-black px-5 py-2 rounded-full text-xs md:text-sm font-bold">
+                                    Notion 全文 →
                                 </a>
                             </div>
                         </div>
 
-                        <div class="bg-white/5 p-8 rounded-3xl border border-white/10 group flex flex-col hover:border-w3-accent/30 transition-colors duration-500 hover:shadow-xl hover:shadow-w3-accent/5">
-                            <div class="rounded-xl overflow-hidden mb-6 h-56 border border-white/10">
-                                <img src="蓬溪县.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                        <div class="bg-white/5 p-6 md:p-8 rounded-3xl border border-white/10 flex flex-col hover:border-w3-accent/30 transition-colors">
+                            <div class="rounded-xl overflow-hidden mb-6 h-48 md:h-56 border border-white/10">
+                                <img src="蓬溪县.jpg" class="w-full h-full object-cover">
                             </div>
-                            <h3 class="text-2xl font-bold mb-4 flex items-center gap-3 text-gray-100">
-                                <span class="text-w3-accent">B.</span> 乡村振兴微观实践《贫困村变身“世外桃源”》
+                            <h3 class="text-xl md:text-2xl font-bold mb-4 text-gray-100">
+                                <span class="text-w3-accent">B.</span> 乡村振兴微观实践
                             </h3>
-                            <p class="text-gray-400 mb-8 flex-grow">通过具体人物故事呈现宏大政策的温情面，展现极高的社会同理心与社区构建能力。</p>
-                            
-                            <div class="flex items-center gap-4 pt-4 border-t border-white/10">
-                                <a href="https://www.notion.so/32d859cd46b48024bbccd01b5f3482e3?source=copy_link" target="_blank" class="notion-btn-white flex items-center gap-2 bg-w3-accent text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-w3-accent/20">
-                                    <img src="https://www.notion.so/images/logo-ios.png" class="w-4 h-4 rounded-sm"> Notion 全文 →
+                            <p class="text-sm md:text-base text-gray-400 mb-6 flex-grow">通过具体人物故事呈现宏大政策的温情面，展现社会同理心与社区构建能力。</p>
+                            <div class="pt-4 border-t border-white/10">
+                                <a href="https://www.notion.so/32d859cd46b48024bbccd01b5f3482e3?source=copy_link" target="_blank" class="notion-btn-white inline-flex items-center gap-2 bg-w3-accent text-white px-5 py-2 rounded-full text-xs md:text-sm font-bold">
+                                    Notion 全文 →
                                 </a>
                             </div>
                         </div>
@@ -272,31 +253,31 @@
 
             <section class="portfolio-page bg-w3-accent text-white">
                 <div class="w-full max-w-7xl relative z-10">
-                    <div class="flex justify-between items-end mb-10 border-b border-white/20 pb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-10 border-b border-white/20 pb-6 md:pb-8 gap-4">
                         <div>
-                            <p class="text-w3-blue font-mono tracking-tighter mb-2 opacity-70">CASE STUDY // 04</p>
-                            <h2 class="text-6xl font-bold leading-tight">Consensus HK 峰会全案</h2>
+                            <p class="text-w3-blue font-mono tracking-tighter mb-2 opacity-70 text-sm md:text-base">CASE STUDY // 04</p>
+                            <h2 class="text-4xl md:text-6xl font-bold leading-tight">Consensus HK 峰会全案</h2>
                         </div>
-                        <div class="text-right">
-                            <a href="https://x.com/Antarctic_Ex/status/2023768192037122311" target="_blank" class="smooth-btn inline-flex items-center gap-2 bg-black/30 px-8 py-4 rounded-full hover:bg-black/60 transition border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)]">
-                                <span class="text-sm font-bold uppercase tracking-widest">查看现场 X Recap →</span>
+                        <div>
+                            <a href="https://x.com/Antarctic_Ex/status/2023768192037122311" target="_blank" class="smooth-btn inline-flex items-center gap-2 bg-black/30 px-6 py-3 md:px-8 md:py-4 rounded-full hover:bg-black/60 transition border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)] text-xs md:text-sm">
+                                <span class="font-bold uppercase tracking-widest">查看现场 X Recap →</span>
                             </a>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-12 gap-10 items-start">
-                        <div class="col-span-6 space-y-6">
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 hover:scale-105 transition-transform duration-500">
-                                    <img src="AX1.jpg" alt="Trading Arena Live" class="w-full h-48 object-cover">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 items-start">
+                        <div class="col-span-1 lg:col-span-6 space-y-6">
+                            <div class="grid grid-cols-2 gap-2 md:gap-4">
+                                <div class="rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border border-white/20">
+                                    <img src="AX1.jpg" alt="Trading Arena Live" class="w-full h-32 md:h-48 object-cover">
                                 </div>
-                                <div class="rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 hover:scale-105 transition-transform duration-500">
-                                    <img src="AX2.jpg" alt="Antarctic Recap" class="w-full h-48 object-cover object-center">
+                                <div class="rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border border-white/20">
+                                    <img src="AX2.png" alt="Antarctic Recap" class="w-full h-32 md:h-48 object-cover object-center">
                                 </div>
                             </div>
-                            <div class="p-6 bg-black/20 rounded-2xl border border-white/10 backdrop-blur-sm shadow-xl">
-                                <h4 class="text-w3-blue font-bold mb-3 text-lg">核心行动：应变与创新</h4>
-                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                            <div class="p-5 md:p-6 bg-black/20 rounded-2xl border border-white/10 backdrop-blur-sm">
+                                <h4 class="text-w3-blue font-bold mb-3 text-base md:text-lg">核心行动：应变与创新</h4>
+                                <ul class="space-y-2 md:space-y-3 text-sm text-gray-200 leading-relaxed">
                                     <li>• <strong class="text-white">交互创新：</strong>Antarctic Trading Arena 交易赛实时解说 。</li>
                                     <li>• <strong class="text-white">资源杠杆：</strong>转为媒体联办，曝光2700+。</li>
                                     <li>• <strong class="text-white">异步效率：</strong>沉淀分布式 SOP。</li>
@@ -304,18 +285,18 @@
                             </div>
                         </div>
 
-                        <div class="col-span-6 grid grid-cols-2 gap-4 h-full">
-                            <div class="data-card p-10 rounded-3xl flex flex-col justify-center items-center">
-                                <p class="text-xs opacity-60 mb-2 uppercase tracking-widest font-mono">曝光量</p>
-                                <span class="text-5xl lg:text-6xl font-black tracking-tight">2700+</span>
+                        <div class="col-span-1 lg:col-span-6 grid grid-cols-2 gap-3 md:gap-4">
+                            <div class="data-card p-6 md:p-10 rounded-2xl md:rounded-3xl flex flex-col justify-center items-center">
+                                <p class="text-xs md:text-sm opacity-60 mb-2 uppercase tracking-widest font-mono">曝光量</p>
+                                <span class="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight">2700+</span>
                             </div>
-                            <div class="data-card p-10 rounded-3xl flex flex-col justify-center items-center">
-                                <p class="text-xs opacity-60 mb-2 uppercase tracking-widest font-mono">粉丝净增</p>
-                                <span class="text-5xl lg:text-6xl font-black tracking-tight">1807</span>
+                            <div class="data-card p-6 md:p-10 rounded-2xl md:rounded-3xl flex flex-col justify-center items-center">
+                                <p class="text-xs md:text-sm opacity-60 mb-2 uppercase tracking-widest font-mono">粉丝净增</p>
+                                <span class="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight">1807</span>
                             </div>
-                            <div class="data-card p-10 rounded-3xl col-span-2 flex flex-col justify-center items-center bg-white/10 border-w3-blue shadow-lg">
-                                <p class="text-xs opacity-80 mb-2 uppercase tracking-widest text-w3-blue font-bold font-mono">业务转化</p>
-                                <span class="text-6xl lg:text-7xl font-black text-w3-blue tracking-tighter">>500W<span class="text-3xl font-light">U</span></span>
+                            <div class="data-card p-6 md:p-10 rounded-2xl md:rounded-3xl col-span-2 flex flex-col justify-center items-center bg-white/10 border-w3-blue shadow-lg">
+                                <p class="text-xs md:text-sm opacity-80 mb-2 uppercase tracking-widest text-w3-blue font-bold font-mono">业务转化</p>
+                                <span class="text-5xl md:text-6xl lg:text-7xl font-black text-w3-blue tracking-tighter">>500W<span class="text-xl md:text-3xl font-light">U</span></span>
                             </div>
                         </div>
                     </div>
@@ -324,24 +305,24 @@
 
             <section class="portfolio-page bg-w3-dark">
                 <div class="w-full max-w-7xl relative z-10">
-                    <h2 class="text-5xl font-bold mb-16 text-center text-gray-100 italic font-light leading-relaxed">技能工具箱</h2>
-                    <div class="grid grid-cols-3 gap-12 text-center">
-                        <div class="space-y-6 bg-white/5 p-8 rounded-3xl border border-white/10">
-                            <h3 class="text-w3-accent font-bold pb-2 border-b border-w3-accent/30 tracking-widest">内容与策略</h3>
-                            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-10 md:mb-16 text-center text-gray-100 italic font-light">技能工具箱</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 text-center">
+                        <div class="space-y-4 md:space-y-6 bg-white/5 p-6 md:p-8 rounded-2xl md:rounded-3xl border border-white/10">
+                            <h3 class="text-w3-accent font-bold pb-2 border-b border-w3-accent/30 tracking-widest text-sm md:text-base">内容与策略</h3>
+                            <div class="flex flex-wrap justify-center gap-2 pt-2">
                                 <span class="skill-tag">内容战略</span><span class="skill-tag">深度叙事</span><span class="skill-tag">高端访谈</span>
                             </div>
                         </div>
-                        <div class="space-y-6 bg-white/5 p-8 rounded-3xl border border-white/10">
-                            <h3 class="text-w3-blue font-bold pb-2 border-b border-w3-blue/30 tracking-widest">运营与增长</h3>
-                            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <div class="space-y-4 md:space-y-6 bg-white/5 p-6 md:p-8 rounded-2xl md:rounded-3xl border border-white/10">
+                            <h3 class="text-w3-blue font-bold pb-2 border-b border-w3-blue/30 tracking-widest text-sm md:text-base">运营与增长</h3>
+                            <div class="flex flex-wrap justify-center gap-2 pt-2">
                                 <span class="skill-tag">增长运营</span><span class="skill-tag">社群沟通</span><span class="skill-tag">项目管理</span>
                             </div>
                         </div>
-                        <div class="space-y-6 bg-white/5 p-8 rounded-3xl border border-white/10">
-                            <h3 class="text-white font-bold pb-2 border-b border-white/30 tracking-widest">工作模式</h3>
-                            <div class="flex flex-wrap justify-center gap-3 pt-2">
-                                <span class="skill-tag">AI 提效流</span><span class="skill-tag">Notion</span><span class="skill-tag">Gemini</span>
+                        <div class="space-y-4 md:space-y-6 bg-white/5 p-6 md:p-8 rounded-2xl md:rounded-3xl border border-white/10">
+                            <h3 class="text-white font-bold pb-2 border-b border-white/30 tracking-widest text-sm md:text-base">工作模式</h3>
+                            <div class="flex flex-wrap justify-center gap-2 pt-2">
+                                <span class="skill-tag">AI 提效流</span><span class="skill-tag">Notion</span><span class="skill-tag">ChatGPT</span>
                             </div>
                         </div>
                     </div>
@@ -350,75 +331,106 @@
 
             <section class="portfolio-page bg-w3-dark">
                 <div class="text-center w-full max-w-4xl relative z-10">
-                    <h2 class="text-7xl font-black mb-12 gradient-text">感谢观看</h2>
-                    <p class="text-2xl text-gray-300 mb-20 italic font-light leading-relaxed">
+                    <h2 class="text-5xl md:text-7xl font-black mb-8 md:mb-12 gradient-text">感谢观看</h2>
+                    <p class="text-lg md:text-2xl text-gray-300 mb-12 md:mb-20 italic font-light leading-relaxed px-4">
                         “在信息过载的时代，<span class="gradient-text font-bold">清晰、可信、有温度的叙事</span><br>是连接技术与大众的最强纽带。”
                     </p>
-                    <div class="flex justify-center gap-20 text-xl">
-                        <div class="space-y-3 group text-left">
+                    <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-20 text-base md:text-xl px-4">
+                        <div class="space-y-2 group text-center md:text-left">
                             <p class="text-w3-gray text-xs uppercase tracking-widest font-mono">Email</p>
-                            <p class="font-bold text-gray-100 group-hover:text-w3-accent transition-colors duration-300">nancyyang0212@gmail.com</p>
+                            <p class="font-bold text-gray-100 group-hover:text-w3-accent transition-colors">nancyyang0212@gmail.com</p>
                         </div>
-                        <div class="space-y-3 group text-left">
-                            <p class="text-w3-gray text-xs uppercase tracking-widest font-mono">Platform</p>
-                            <p class="font-bold text-gray-100 group-hover:text-w3-blue transition-colors duration-300 border-b border-transparent group-hover:border-w3-blue pb-1 font-mono"> TG：@Nancy0212</p>
+                        <div class="space-y-2 group text-center md:text-left">
+                            <p class="text-w3-gray text-xs uppercase tracking-widest font-mono">Telegram</p>
+                            <p class="font-bold text-gray-100 group-hover:text-w3-blue transition-colors font-mono">@Nancy0212</p>
                         </div>
                     </div>
-                    <div class="mt-32 opacity-20 text-xs tracking-[0.3em] font-mono text-gray-500">PORTFOLIO v2026.1 - BUILT WITH AI NATIVE STRATEGY</div>
+                    <div class="mt-20 md:mt-32 opacity-20 text-[10px] md:text-xs tracking-[0.2em] md:tracking-[0.3em] font-mono text-gray-500">PORTFOLIO v2026.1 - AI NATIVE STRATEGY</div>
                 </div>
             </section>
 
         </div>
     </div>
+    
+    <div id="desktop-spacer" style="height: 700vh;"></div>
 
     <script>
-        // 1. 初始化 Lenis 丝滑滚动引擎
+        // 初始化平滑滚动
         const lenis = new Lenis({
-            duration: 1.8, // 增加缓冲时间，更柔和
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // 高级物理弹性曲线
+            duration: 1.5, 
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
             smooth: true,
-            gestureDirection: 'both',
+            gestureDirection: 'vertical',
         });
 
-        // 将 Lenis 绑定到 ScrollTrigger
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => { lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
 
-        // 2. 初始化横向视差滚动
         gsap.registerPlugin(ScrollTrigger);
         let projectsSection = document.querySelector("#projects-section");
-        let totalWidth = projectsSection.scrollWidth;
-        
-        let scrollTween = gsap.to(projectsSection, {
-            x: () => -(totalWidth - window.innerWidth),
-            ease: "none",
-            scrollTrigger: {
-                trigger: "#scroll-wrapper",
-                pin: true,
-                scrub: 1.8, // 增加 scrub 数值，让横滑更丝滑跟随
-                start: "top top",
-                end: () => "+=" + (totalWidth - window.innerWidth),
-                invalidateOnRefresh: true,
-            }
+        let spacer = document.querySelector("#desktop-spacer");
+
+        // 使用 matchMedia 处理响应式动画
+        let mm = gsap.matchMedia();
+
+        // 桌面端 (>= 768px)：启用横向滚动
+        mm.add("(min-width: 768px)", () => {
+            spacer.style.display = "block"; // 恢复底部占位
+            
+            let totalWidth = projectsSection.scrollWidth;
+            let scrollTween = gsap.to(projectsSection, {
+                x: () => -(totalWidth - window.innerWidth),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#scroll-wrapper",
+                    pin: true,
+                    scrub: 1.5, 
+                    start: "top top",
+                    end: () => "+=" + (totalWidth - window.innerWidth),
+                    invalidateOnRefresh: true,
+                }
+            });
+
+            // 桌面端页面入场动画
+            gsap.utils.toArray(".portfolio-page").forEach((page, i) => {
+                if(i === 0) return; 
+                const content = page.querySelector("div");
+                gsap.from(content, {
+                    y: 100, 
+                    opacity: 0,
+                    scale: 0.95, 
+                    duration: 1.2, 
+                    ease: "power3.out", 
+                    scrollTrigger: {
+                        trigger: page,
+                        containerAnimation: scrollTween, 
+                        start: "left 85%", 
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
         });
 
-        // 3. 像素级页面入场动画优化 (物理弹跳 + 柔和减速)
-        gsap.utils.toArray(".portfolio-page").forEach((page, i) => {
-            if(i === 0) return; // 第一页跳过
-            const content = page.querySelector("div");
-            gsap.from(content, {
-                y: 100, // 增加垂直位移
-                opacity: 0,
-                scale: 0.9, 
-                duration: 1.5, // 增加持续时间
-                ease: "power4.out", // 更高级的减速曲线
-                scrollTrigger: {
-                    trigger: page,
-                    containerAnimation: scrollTween, // 绑定到横滚动画
-                    start: "left 85%", // 提前触发，视觉更连贯
-                    toggleActions: "play none none reverse"
-                }
+        // 手机端 (< 768px)：自动转为正常的纵向滚动，取消横向 GSAP
+        mm.add("(max-width: 767px)", () => {
+            spacer.style.display = "none"; // 手机端不需要底部大量占位
+            
+            // 简单的纵向渐现动画
+            gsap.utils.toArray(".portfolio-page").forEach((page, i) => {
+                if(i === 0) return;
+                const content = page.querySelector("div");
+                gsap.from(content, {
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: page,
+                        start: "top 80%", // 滚动到屏幕 80% 处触发
+                        toggleActions: "play none none reverse"
+                    }
+                });
             });
         });
     </script>
